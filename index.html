@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domina el Mercado con IA | Agencia Digital Pro</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --violet-electric: #7c3aed;
+            --cian-bright: #00f5ff;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --font-title: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- MESH GRADIENT BACKGROUND --- */
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 245, 255, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(10, 10, 15, 1) 0px, transparent 100%);
+            filter: blur(80px);
+            animation: meshMove 15s ease infinite alternate;
+        }
+
+        @keyframes meshMove {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) translate(10px, 10px); }
+        }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 8px 5%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+        }
+
+        .top-bar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .top-bar a svg { width: 16px; height: 16px; fill: currentColor; }
+        
+        .top-bar a:hover.ig { color: #E4405F; filter: drop-shadow(0 0 5px #E4405F); }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 37px;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(15px);
+            top: 0;
+            padding: 15px 5%;
+            border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--cian-bright);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--cian-bright);
+        }
+
+        .burger { display: none; cursor: pointer; }
+        .burger div { width: 25px; height: 2px; background: var(--text-main); margin: 5px; transition: 0.3s; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        /* Badge de impacto */
+        .impact-badge {
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid var(--violet-electric);
+            color: var(--cian-bright);
+            padding: 6px 18px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(124, 58, 237, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #fff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 2;
+        }
+
+        .highlight-text {
+            display: block;
+            background: linear-gradient(90deg, var(--cian-bright), var(--violet-electric));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter {
+            color: var(--cian-bright);
+            font-weight: 800;
+            border-right: 3px solid var(--violet-electric);
+            padding-right: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        .hero p {
+            max-width: 800px;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            z-index: 2;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        .hero-img-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            opacity: 0.1;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-img-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--violet-electric);
+            color: white;
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(124, 58, 237, 0.7);
+            background: #8b5cf6;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--cian-bright);
+            color: var(--cian-bright);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: var(--cian-bright);
+            color: var(--bg-deep);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 100px 10%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0;
+            border-radius: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            background: rgba(124, 58, 237, 0.05);
+            border-color: var(--cian-bright);
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            opacity: 0.6;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        .icon-badge {
+            position: absolute;
+            bottom: -20px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: var(--bg-deep);
+            border: 2px solid var(--violet-electric);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .icon-badge svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--cian-bright);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .card-content {
+            padding: 40px 30px 30px;
+        }
+
+        .card h3 {
+            font-family: var(--font-title);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* --- STATS --- */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            color: var(--cian-bright);
+            margin-bottom: 5px;
+        }
+
+        /* --- CTA SECTION --- */
+        .final-cta {
+            background: linear-gradient(rgba(124, 58, 237, 0.85), rgba(10, 10, 15, 0.95)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 5%;
+            text-align: center;
+            border-radius: 40px;
+            margin: 50px 10% 100px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 60px 10%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .copy { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                height: 100vh;
+                width: 80%;
+                background: rgba(10, 10, 15, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+                z-index: 999;
+                backdrop-filter: blur(20px);
+            }
+            .nav-links.active { right: 0; }
+            .burger { display: block; z-index: 1001; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="https://instagram.com/keinersant" target="_blank" class="ig">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.063 1.366-.333 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.063-2.633-.333-3.608-1.308-.975-.975-1.245-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.245 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.352.06-2.274.274-3.082.589-.835.324-1.543.757-2.249 1.464-.707.706-1.14 1.414-1.464 2.249-.315.808-.529 1.73-.589 3.082-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.06 1.352.274 2.274.589 3.082.324.835.757 1.543 1.464 2.249.706.707 1.414 1.14 2.249 1.464.808.315 1.73.529 3.082.589 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c1.352-.06 2.274-.274 3.082-.589.835-.324 1.543-.757 2.249-1.464.707-.706 1.14-1.414 1.464-2.249.315-.808.529-1.73.589-3.082.058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.06-1.352-.274-2.274-.589-3.082-.324-.835-.757-1.543-1.464-2.249-.706-.707-1.414-1.14-2.249-1.464-.808-.315-1.73-.529-3.082-.589-1.28-.058-1.688-.072-4.947-.072z"/></svg>
+            @keinersant
+        </a>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <a href="#" class="logo">ELITE [IA]</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#resultados">Resultados</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="burger" id="burger">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero visible" id="inicio">
+        <div class="hero-img-bg">
+            <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80&w=1200" alt="[Red neuronal futurista]">
+        </div>
+        <div class="impact-badge">La Evolución ha Llegado</div>
+        <h1>Domina el Mercado <br><span class="highlight-text">con Inteligencia Artificial.</span></h1>
+        <p>No solo competimos, redefinimos las reglas. Utilizamos algoritmos avanzados para que tu marca sea <span class="typewriter" id="typewriter"></span></p>
+        <div class="cta-group">
+            <a href="#contacto" class="btn btn-primary">Conquistar el Mercado</a>
+            <a href="#servicios" class="btn btn-secondary">Ver el Futuro</a>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicios">
+        <h2 class="section-title">Nuestra Tecnología</h2>
+        <div class="services-grid">
+            
+            <!-- Contenido IA -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1675271591211-126ad94e495d?auto=format&fit=crop&q=80&w=600" alt="[Contenido generado por IA]">
+                    <div class="icon-badge">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2Z"/><path d="M12 12L2.5 12"/><path d="M12 12l9.17 4.83"/></svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Generación de Contenido</h3>
+                    <p>Producción masiva de activos visuales y narrativos con IA que conectan emocionalmente con tu audiencia objetiva.</p>
+                </div>
+            </div>
+
+            <!-- Gestión RRSS -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&q=80&w=600" alt="[Crecimiento en redes sociales]">
+                    <div class="icon-badge">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8Z"/><path d="M10 12h.01"/><path d="M16 2v2"/><path d="M8 2v2"/></svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Estrategia en Redes</h3>
+                    <p>Dominio absoluto de plataformas sociales mediante análisis de datos y tendencias en tiempo real.</p>
+                </div>
+            </div>
+
+            <!-- Página Web -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600" alt="[Desarrollo web de alto rendimiento]">
+                    <div class="icon-badge">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Arquitectura Web</h3>
+                    <p>Ecosistemas digitales diseñados para la conversión máxima, con tiempos de carga optimizados y UI/UX de vanguardia.</p>
+                </div>
+            </div>
+
+            <!-- Fotografía / Visitas -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=600" alt="[Fotografía publicitaria profesional]">
+                    <div class="icon-badge">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3>Captura Visual Élite</h3>
+                    <p>Fotografía de impacto y visitas presenciales. Fusionamos el mundo real con la perfección digital para generar confianza absoluta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="resultados">
+        <h2 class="section-title">Impacto Real</h2>
+        <div class="stats-container">
+            <div class="stat-item">
+                <h2 class="counter" data-target="950">+0</h2>
+                <p>Marcas Escaladas</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter" data-target="150">+0</h2>
+                <p>Webs de Alto Impacto</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter" data-target="600">+0%</h2>
+                <p>Aumento de Tráfico</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="contacto">
+        <div class="final-cta">
+            <h2 class="section-title" style="margin-bottom: 20px; font-size: 2.5rem; color: white;">¿Listo para la Dominación?</h2>
+            <p style="margin-bottom: 40px; color: #e2e2e2; max-width: 600px; margin-inline: auto;">El mercado no espera. Tu competencia ya está usando IA. ¿Tú cuándo empezarás?</p>
+            <a href="https://wa.me/tu_numero" class="btn btn-secondary" style="border-color: white; color: white;">Iniciar Revolución</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#" class="logo">ELITE [IA]</a>
+        <p class="copy">&copy; 2024 ELITE DIGITAL. Liderando el mercado con inteligencia por @keinersant</p>
+    </footer>
+
+    <script>
+        // --- NAVBAR SCROLL ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // --- BURGER MENU ---
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            burger.classList.toggle('toggle');
+        });
+
+        // --- TYPEWRITER ---
+        const typewriter = document.getElementById('typewriter');
+        const phrases = ["imparable.", "líder de industria.", "la primera opción.", "viral por diseño."];
+        let i = 0, j = 0, current = "", isDeleting = false;
+
+        function type() {
+            current = phrases[i];
+            if (isDeleting) {
+                typewriter.textContent = current.substring(0, j - 1);
+                j--;
+            } else {
+                typewriter.textContent = current.substring(0, j + 1);
+                j++;
+            }
+
+            if (!isDeleting && j === current.length) {
+                isDeleting = true;
+                setTimeout(type, 2000);
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                setTimeout(type, isDeleting ? 50 : 120);
+            }
+        }
+        type();
+
+        // --- REVEAL ON SCROLL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if(entry.target.id === 'resultados') startCounters();
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        // --- COUNTERS ---
+        function startCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(c => {
+                if (c.dataset.done) return;
+                const target = +c.dataset.target;
+                let count = 0;
+                const interval = setInterval(() => {
+                    count += target / 50;
+                    if (count >= target) {
+                        c.textContent = target === 600 ? `+${target}%` : `+${Math.floor(target)}`;
+                        c.dataset.done = "true";
+                        clearInterval(interval);
+                    } else {
+                        c.textContent = `+${Math.floor(count)}`;
+                    }
+                }, 30);
+            });
+        }
+    </script>
+</body>
+</html>
